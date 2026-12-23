@@ -1,4 +1,5 @@
 (function () {
+  var lb = document.getElementById('lightbox');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── Fade images in once loaded ── */
@@ -56,15 +57,32 @@
     go();
   });
 
+  // play every video that is on screen
+  var onScreen = [];
+  function playVisible() {
+    if (!lb.hidden) return;   // not while the big view is open
+    onScreen.forEach(function (v) {
+      if (!v.paused) return;
+      v.play().catch(function (err) {
+        // browser refused to start it with sound: start it silently instead
+        if (err.name === 'NotAllowedError' && !v.muted) { v.muted = true; v.play().catch(function () {}); }
+      });
+    });
+  }
+
   if ('IntersectionObserver' in window && !reduceMotion) {
     var vidIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target.querySelector('video');
-        if (e.isIntersecting) v.play().catch(function () {});
+        onScreen = onScreen.filter(function (o) { return o !== v; });
+        if (e.isIntersecting) onScreen.push(v);
         else v.pause();
       });
-    }, { threshold: 0.4 });
+      playVisible();
+    }, { threshold: 0.15 });
     tiles.forEach(function (fig) { if (!fig.querySelector('video[data-always]')) vidIO.observe(fig); });
+    // phones in battery saver block autoplay until the first tap
+    document.addEventListener('touchend', playVisible, { passive: true });
   }
 
   /* ── Scroll scenes: dive into the eye, deal the archive ── */
@@ -168,7 +186,6 @@
   }
 
   /* ── Lightbox: images and videos, grouped per section ── */
-  var lb = document.getElementById('lightbox');
   var body = lb.querySelector('.lb-body');
   var cap = lb.querySelector('.lb-cap');
   var group = [], index = 0, lastFocus = null;
@@ -222,6 +239,7 @@
     body.innerHTML = '';
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
+    playVisible();   // carry on where the page left off
   }
 
   document.querySelectorAll('.m').forEach(function (fig) {
