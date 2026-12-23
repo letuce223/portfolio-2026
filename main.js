@@ -273,4 +273,22 @@
     if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
     startX = null;
   });
+
+  /* ── Menu links: scroll there, but keep #top, #work etc. out of the address ── */
+  function cleanUrl() {
+    if (location.href.indexOf('#') > -1) history.replaceState(null, '', location.pathname + location.search);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      target.scrollIntoView();
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });   // so keyboard users continue from there
+    });
+  });
+  // old links that still have a # work, then get cleaned up
+  window.addEventListener('load', function () { setTimeout(cleanUrl, 100); });
+  window.addEventListener('hashchange', cleanUrl);
 })();

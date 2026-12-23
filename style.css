@@ -21,6 +21,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+[tabindex="-1"]:focus { outline: none; }
 body {
   margin: 0;
   background: var(--bg);
