@@ -32,10 +32,9 @@
     fig.appendChild(btn);
 
     function label() {
-      if (v.paused) btn.textContent = '▶ play';
-      else btn.textContent = v.muted ? '♪ sound on' : '♪ sound off';
-      // videos without sound (data-silent) only show the button when paused
-      btn.hidden = v.hasAttribute('data-silent') && !v.paused;
+      btn.textContent = v.muted ? '♪ sound on' : '♪ sound off';
+      // only a sound button, never a play button: videos start by themselves
+      btn.hidden = v.paused || v.hasAttribute('data-silent');
     }
     v.addEventListener('play', label);
     v.addEventListener('pause', label);
@@ -44,14 +43,29 @@
 
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      if (v.paused) { v.play(); return; }
       v.muted = !v.muted;
       fig.dataset.userSound = v.muted ? '' : '1';
     });
   });
 
+  // start a video. If the phone blocks video (e.g. iPhone Low Power Mode),
+  // show the looping image next to it instead: demo.mp4 -> demo-loop.webp
+  function start(v) {
+    v.play().catch(function (err) {
+      if (err.name !== 'NotAllowedError') return;
+      if (!v.muted) { v.muted = true; start(v); return; }
+      if (v.loopImg) return;
+      var img = v.loopImg = new Image();
+      img.className = 'vid-loop is-loaded';
+      img.alt = '';
+      img.src = v.getAttribute('src').split('#')[0].replace('.mp4', '-loop.webp');
+      v.after(img);
+      v.addEventListener('playing', function () { img.remove(); v.loopImg = null; }, { once: true });
+    });
+  }
+
   document.querySelectorAll('video[data-always]').forEach(function (v) {
-    var go = function () { v.play().catch(function () {}); };
+    var go = function () { start(v); };
     v.addEventListener('pause', function () { if (!v.ended) setTimeout(go, 0); });
     v.addEventListener('ended', go);
     go();
@@ -61,16 +75,10 @@
   var onScreen = [];
   function playVisible() {
     if (!lb.hidden) return;   // not while the big view is open
-    onScreen.forEach(function (v) {
-      if (!v.paused) return;
-      v.play().catch(function (err) {
-        // browser refused to start it with sound: start it silently instead
-        if (err.name === 'NotAllowedError' && !v.muted) { v.muted = true; v.play().catch(function () {}); }
-      });
-    });
+    onScreen.forEach(function (v) { if (v.paused) start(v); });
   }
 
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  if ('IntersectionObserver' in window) {
     var vidIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var v = e.target.querySelector('video');
@@ -81,7 +89,7 @@
       playVisible();
     }, { threshold: 0.15 });
     tiles.forEach(function (fig) { if (!fig.querySelector('video[data-always]')) vidIO.observe(fig); });
-    // phones in battery saver block autoplay until the first tap
+    // if video was blocked, try again on every touch
     document.addEventListener('touchend', playVisible, { passive: true });
   }
 

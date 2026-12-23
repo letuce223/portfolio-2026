@@ -172,6 +172,8 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: .9
 }
 .vid-btn:hover { border-color: var(--ink); }
 .vid-btn[hidden] { display: none; }
+/* looping image shown when the phone blocks video */
+.m.video img.vid-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* A column of two tiles beside a tall one: the bottom tile (.fit) takes the leftover height */
 .stack { display: grid; grid-template-rows: auto 1fr; gap: var(--gap); }
