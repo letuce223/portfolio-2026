@@ -281,16 +281,15 @@ h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: .9
 @media (max-width: 900px) {
   .p-head { grid-template-columns: 32px 1fr; grid-template-areas: "num title" "num tags" "num desc"; }
   .p-desc { justify-self: start; margin-top: 16px; }
-  .media { align-items: start; }
-  .s-4, .s-5, .s-6, .s-7, .s-8 { grid-column: span 6; }
-  .m.fit img, .m.fit video { position: static; height: auto; }
   .about { grid-template-columns: 1fr; }
   .about-img img { margin-left: 0; }
   .hero-index { display: none; }
   .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
+  /* phones: one image per row, uncropped (tablets keep the even desktop grid) */
   .s-4, .s-5, .s-6, .s-7, .s-8 { grid-column: span 12; }
+  .m.fit img, .m.fit video { position: static; height: auto; }
   .sec-head { flex-direction: column; align-items: start; }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sec-head p { text-align: left; }
