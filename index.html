@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Letícia Balázs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ───────── Header ───────── -->
+<header class="site-head">
+  <nav>
+    <a href="#work">work</a>
+    <a href="#archive">archive</a>
+    <a href="#about">about</a>
+  </nav>
+</header>
+
+<!-- ───────── Hero ───────── -->
+<!-- The track is taller than the screen: while you scroll through it, the hero stays put
+     and the camera dives into the eye (main.js). -->
+<div class="hero-track" id="top">
+<section class="hero">
+  <div class="hero-zoom">
+    <img class="hero-img" src="assets/me/portrait.jpg" alt="Portrait of Letícia Balázs against a green wall">
+  </div>
+  <div class="hero-text">
+    <p class="kicker">Freelance graphic designer</p>
+    <h1><span class="h-first">Vorm door</span><br><em class="h-last">Letícia</em></h1>
+  </div>
+  <ol class="hero-index">
+    <li><a href="#kolo"><span>01</span>Kolo</a></li>
+    <li><a href="#cinematheka"><span>02</span>Cinematheka</a></li>
+    <li><a href="#luxafox"><span>03</span>Luxafox</a></li>
+    <li><a href="#positivity"><span>04</span>positivity.ai</a></li>
+    <li><a href="#glp"><span>05</span>GLP-1 Body Shield</a></li>
+    <li><a href="#taro"><span>06</span>Taro</a></li>
+    <li><a href="#covers"><span>07</span>Covers &amp; zines</a></li>
+  </ol>
+  <div class="hero-fade" aria-hidden="true"></div>
+</section>
+</div>
+
+<main id="work">
+
+  <!--
+    HOW A PROJECT IS BUILT
+    .media is a 12-column grid. Give each <figure> a span class: s-4, s-5, s-6, s-7, s-8, s-12.
+    Figures sit in rows. In each row ONE figure sets the height (its natural size);
+    add class "fit" to the others so they crop to match it.
+    Images:  <figure class="m s-6"><img src="..." alt="..."></figure>
+    Videos:  <figure class="m s-12 video"><video src="..." muted loop playsinline preload="metadata"></video></figure>
+             Videos play silently when scrolled into view; the button in the corner turns sound on;
+             clicking the video opens it big.
+  -->
+
+  <!-- ───────── 01 Kolo ───────── -->
+  <article class="project" id="kolo">
+    <header class="p-head">
+      <span class="p-num">01</span>
+      <h2>Kolo</h2>
+      <p class="p-tags">Identity · app</p>
+      <p class="p-desc">Identity and interface for an app that contextualizes social media content and provides sources. Original concept and design by me, vibecoded with AI. </p>
+    </header>
+    <div class="media">
+      <figure class="m s-12 video">
+        <video src="assets/kolo/demo.mp4#t=0.1" muted loop playsinline preload="metadata"></video>
+        <figcaption>App demo</figcaption>
+      </figure>
+      <figure class="m s-6"><img src="assets/kolo/identity.jpg" alt="Kolo identity: logo, colours, typeface and glyphs" loading="lazy"></figure>
+      <figure class="m s-6"><img src="assets/kolo/phases.jpg" alt="The four steps of Kolo: paste, read, explain, ask" loading="lazy"></figure>
+      <figure class="m s-7"><img src="assets/kolo/functions.jpg" alt="Kolo interface with its parts labelled" loading="lazy"></figure>
+      <figure class="m s-5 fit"><img src="assets/kolo/main.png" alt="Kolo logo" loading="lazy"></figure>
+    </div>
+  </article>
+
+  <!-- ───────── 02 Cinematheka ───────── -->
+  <article class="project" id="cinematheka">
+    <header class="p-head">
+      <span class="p-num">02</span>
+      <h2>Cinematheka</h2>
+      <p class="p-tags">Publication · print</p>
+      <p class="p-desc">A flipbook based on portraits from the Rijksmuseum Archive, chosen using facial mapping to create a head turn animation.The book is Japanese-bound, and its first page wraps around the spine to tuck behind the last, leaving the title on the spine alone. </p>
+    </header>
+    <div class="media">
+      <figure class="m s-5"><img src="assets/cinematheka/cover.jpg" alt="Cinematheka cover" loading="lazy"></figure>
+      <figure class="m s-7 fit video">
+        <video src="assets/cinematheka/final-clip.mp4#t=0.1" muted loop playsinline preload="metadata"></video>
+        <figcaption>Flip-through</figcaption>
+      </figure>
+      <figure class="m s-4"><img src="assets/cinematheka/main.jpg" alt="Cinematheka spread with portrait" loading="lazy"></figure>
+      <figure class="m s-4"><img src="assets/cinematheka/spread.jpg" alt="Cinematheka spread" loading="lazy"></figure>
+      <figure class="m s-4 fit"><img src="assets/cinematheka/index.jpg" alt="Cinematheka index pages" loading="lazy"></figure>
+    </div>
+  </article>
+
+  <!-- ───────── 03 Luxafox ───────── -->
+  <article class="project" id="luxafox">
+    <header class="p-head">
+      <span class="p-num">03</span>
+      <h2>Luxafox</h2>
+      <p class="p-tags">Packaging · client</p>
+      <p class="p-desc">Redesign of the Luxafox Pro Zip card binder packaging. I followed Luxafox's preexisting brand guidelines to perfect the packaging, and an original commission for the brand is currently in progress.</p>
+    </header>
+    <div class="media">
+      <figure class="m s-12"><img src="assets/luxafox/main.jpg" alt="Luxafox Pro Zip card binder in its sleeve" loading="lazy"></figure>
+      <figure class="m s-4"><img src="assets/luxafox/front.jpg" alt="Front of the Luxafox sleeve" loading="lazy"></figure>
+      <figure class="m s-8 fit"><img src="assets/luxafox/box.jpg" alt="Luxafox box" loading="lazy"></figure>
+      <figure class="m s-12"><img src="assets/luxafox/binder-and-sleeve.jpg" alt="Binder next to its sleeve" loading="lazy"></figure>
+    </div>
+  </article>
+
+  <!-- ───────── 04 positivity.ai ───────── -->
+  <article class="project" id="positivity">
+    <header class="p-head">
+      <span class="p-num">04</span>
+      <h2>positivity.ai</h2>
+      <p class="p-tags">Interface · motion</p>
+      <!-- Replace with your own description of the project -->
+      <p class="p-desc">Interface design for a website that critiques how news and social media prey on our emotions. An open-source microexpression tracker triggers a calming popup whenever you react, which shows how easily this kind of tool could be misused.</p>
+    </header>
+    <div class="media">
+      <!-- Row 1: the demo (vertical video) next to the screens and the close-up stacked -->
+      <figure class="m s-5 video">
+        <video src="assets/positivity/demo.mp4#t=0.1" muted loop playsinline preload="metadata" data-silent></video>
+        <figcaption>Demo</figcaption>
+      </figure>
+      <div class="stack s-7">
+        <figure class="m"><img src="assets/positivity/screens.jpg" alt="positivity.ai screens on four phones" loading="lazy"></figure>
+        <figure class="m fit video">
+          <!-- data-always: keeps looping, never paused by scrolling or the big view -->
+          <video src="assets/positivity/closeup.mp4" muted loop autoplay playsinline preload="auto" data-silent data-always></video>
+        </figure>
+      </div>
+      <!-- Row 2: lava lamp clip (has sound) next to the takeover screens -->
+      <figure class="m s-4 video">
+        <video src="assets/positivity/lavalamp.mp4#t=0.1" muted loop playsinline preload="metadata"></video>
+      </figure>
+      <figure class="m s-8 fit"><img src="assets/positivity/takeover.jpg" alt="positivity.ai takeover screen" loading="lazy"></figure>
+    </div>
+  </article>
+
+  <!-- ───────── 05 GLP-1 ───────── -->
+  <article class="project" id="glp">
+    <header class="p-head">
+      <span class="p-num">05</span>
+      <h2>GLP-1 Body Shield</h2>
+      <p class="p-tags">Packaging · e-commerce · client</p>
+      <p class="p-desc">Client project for GLP-1 Bodyshield, a gummy supplement. I designed the packaging and e-commerce listings and shot the product photos and video, working within strict advertising regulations.</p>
+    </header>
+    <div class="media">
+      <figure class="m s-7"><img src="assets/glp/main.jpg" alt="GLP-1 Body Shield pouch with blueberries" loading="lazy"></figure>
+      <figure class="m s-5 fit"><img src="assets/glp/pouch-back.jpg" alt="Back of the pouch" loading="lazy"></figure>
+      <figure class="m s-12"><img src="assets/glp/pouch-open.jpg" alt="Open pouch" loading="lazy"></figure>
+    </div>
+    <!-- Sideways-scrolling row. Add or remove <figure>s freely. -->
+    <div class="rail" aria-label="Listing images, scroll sideways">
+      <figure class="m"><img src="assets/glp/listing-01.jpg" alt="Listing image 1" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-02.jpg" alt="Listing image 2" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-03.jpg" alt="Listing image 3" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-04.jpg" alt="Listing image 4" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-05.jpg" alt="Listing image 5" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-06.jpg" alt="Listing image 6" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-07.jpg" alt="Listing image 7" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-08.jpg" alt="Listing image 8" loading="lazy"></figure>
+      <figure class="m"><img src="assets/glp/listing-09.jpg" alt="Listing image 9" loading="lazy"></figure>
+    </div>
+  </article>
+
+  <!-- ───────── 06 Taro ───────── -->
+  <article class="project" id="taro">
+    <header class="p-head">
+      <span class="p-num">06</span>
+      <h2>Taro</h2>
+      <p class="p-tags">Game design · packaging</p>
+      <p class="p-desc">A fully functional 2-player board game, invented and designed from scratch: rules, boards, cards and box. The game plays on push-your-luck and fibbing, and the visual language is inspired by palm reading.</p>
+    </header>
+    <div class="media">
+      <figure class="m s-12"><img src="assets/taro/first.jpg" alt="Taro board with card decks" loading="lazy"></figure>
+      <figure class="m s-4"><img src="assets/taro/box.jpg" alt="Taro game box with its illustrated lid" loading="lazy"></figure>
+      <figure class="m s-8 fit"><img src="assets/taro/box-open.jpg" alt="Taro box open with player boards and cards" loading="lazy"></figure>
+      <figure class="m s-8 fit"><img src="assets/taro/cards.jpg" alt="Taro cards laid out" loading="lazy"></figure>
+      <figure class="m s-4"><img src="assets/taro/board.jpg" alt="Taro game board" loading="lazy"></figure>
+    </div>
+  </article>
+
+  <!-- ───────── 07 Covers & zines ───────── -->
+  <article class="project" id="covers">
+    <header class="p-head">
+      <span class="p-num">07</span>
+      <h2>Covers &amp; zines</h2>
+      <p class="p-tags">Editorial · print</p>
+      <p class="p-desc">Research-based experimental print projects related to my studies, all printed and bound by hand.</p>
+    </header>
+    <!-- Sideways-scrolling row, every image the same height (widths follow each photo). Add or remove <figure>s freely. -->
+    <div class="rail rail-even" aria-label="Editorial work, scroll sideways">
+      <figure class="m"><img src="assets/extra/ghost.jpg" alt="G(h)ost, blind-embossed publication about the letter H" loading="lazy"><figcaption>G(h)ost — publication, 2026</figcaption></figure>
+      <figure class="m"><img src="assets/extra/beauty-in-translation.jpg" alt="Beauty in translation publication" loading="lazy"><figcaption>Beauty in translation — publication, 2026</figcaption></figure>
+      <figure class="m"><img src="assets/extra/city-design.jpg" alt="City design and identity, bilingual zine" loading="lazy"><figcaption>City design &amp; identity — zine, 2026</figcaption></figure>
+      <figure class="m"><img src="assets/extra/israel-in-gaza.jpg" alt="Israel in Gaza anaglyph zine" loading="lazy"><figcaption>Israel in Gaza — zine, 2025</figcaption></figure>
+      <figure class="m"><img src="assets/extra/gone-girl.jpg" alt="Gone Girl book cover redesign" loading="lazy"><figcaption>Gone Girl — book cover, 2025</figcaption></figure>
+      <figure class="m"><img src="assets/extra/night-visions.jpg" alt="Night Visions album cover redesign" loading="lazy"><figcaption>Night Visions — album cover, 2025</figcaption></figure>
+    </div>
+  </article>
+</main>
+
+<!-- ───────── Archive ─────────
+     A loose masonry wall. Each tile: image, then title and date. -->
+<section class="archive" id="archive">
+  <header class="sec-head">
+    <h2>Archive</h2>
+    <p>Experiments, studies and other relevant bodies of work, 2022–2026.</p>
+  </header>
+  <div class="wall">
+    <figure class="m"><img src="assets/archive/01.webp" alt=""><figcaption><b>Woman in the red hat</b> Newspaper mosaic · 2022</figcaption></figure>
+    <figure class="m"><img src="assets/archive/02.webp" alt=""><figcaption><b>Pliant brick wall</b> 3D print on sheer fabric · 2026</figcaption></figure>
+    <figure class="m"><img src="assets/archive/05.webp" alt=""><figcaption><b>Activity redesign</b> Group work, hand-crafted elements only · 2026</figcaption></figure>
+    <figure class="m"><img src="assets/archive/07.webp" alt=""><figcaption><b>Typographic intervention</b> Chalk spray, Arnhem city centre · 2026</figcaption></figure>
+    <figure class="m"><img src="assets/archive/09.webp" alt=""><figcaption><b>Illustrative binder</b> Card binder for a client · 2026</figcaption></figure>
+    <figure class="m"><img src="assets/archive/11.webp" alt=""><figcaption><b>Project recap</b> 3D assembly of a semester's projects · 2025</figcaption></figure>
+    <figure class="m"><img src="assets/archive/12.webp" alt=""><figcaption><b>1000m</b> Data visualisation of a 1000 m walk · 2026</figcaption></figure>
+    <figure class="m"><img src="assets/archive/15.webp" alt=""><figcaption><b>Portrait of an elderly man</b> Live model study · 2023</figcaption></figure>
+    <figure class="m"><img src="assets/archive/16.webp" alt=""><figcaption><b>Marilyn Monroe</b> Newspaper mosaic · 2022</figcaption></figure>
+    <figure class="m"><img src="assets/archive/19.webp" alt=""><figcaption><b>An ABC of Typography</b> Book cover, experimental typesetting · 2026</figcaption></figure>
+    <figure class="m"><img src="assets/archive/23.webp" alt=""><figcaption><b>Portrait of a girl with pigtails</b> Live model study · 2023</figcaption></figure>
+    <figure class="m"><img src="assets/archive/24.webp" alt=""><figcaption><b>Blue lagoon</b> Newspaper mosaic · 2022</figcaption></figure>
+  </div>
+</section>
+
+<!-- ───────── About ───────── -->
+<section class="about" id="about">
+  <figure class="about-img"><img src="assets/me/cv-pfp.jpg" alt="Portrait of Letícia Balázs" loading="lazy"></figure>
+  <div class="about-text">
+    <p class="about-kicker">All about</p>
+    <h2>Letícia Balázs</h2>
+    <!-- Replace with your own bio -->
+    <p>I'm a student at ArtEZ University of the Arts in Arnhem (NL) and freelancer. My interests are media studies, critical theory, concept development and vibe coding. I'm comfortable writing code myself too, and I'm focusing more and more on web design.</p>
+    <ul class="contact">
+      <li><a href="mailto:vorm.door.leticia@gmail.com">Email</a></li>
+      <li><a href="https://www.instagram.com/l.e.t.u.c.e_graphic/" target="_blank" rel="noopener">Instagram</a></li>
+      <!-- download="..." is the file name visitors get when they save it -->
+      <li><a href="assets/leticia_balazs_cv_2026.pdf" download="Leticia-Balazs-CV.pdf">CV (PDF)</a></li>
+      <li><a href="assets/portfolio%20pdf%202026.pdf" download="Leticia-Balazs-Portfolio-2026.pdf">Portfolio (PDF)</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <a href="#top">back to top ↑</a>
+</footer>
+
+<!-- Lightbox (filled by main.js) -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous">&lt;</button>
+  <div class="lb-body"></div>
+  <button class="lb-next" aria-label="Next">&gt;</button>
+  <p class="lb-cap"></p>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
