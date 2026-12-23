@@ -58,7 +58,7 @@
       var img = v.loopImg = new Image();
       img.className = 'vid-loop is-loaded';
       img.alt = '';
-      img.src = v.getAttribute('src').split('#')[0].replace('.mp4', '-loop.webp');
+      img.src = v.getAttribute('src').split('#')[0].replace('.mp4', '-loop.webp?v=2');
       v.after(img);
       v.addEventListener('playing', function () { img.remove(); v.loopImg = null; }, { once: true });
     });
